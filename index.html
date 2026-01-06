@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>root@miguel-cv: ~</title>
+    <!-- Google Fonts: Fira Code e Roboto Mono para aquele look de terminal -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --accent-color: #2c3e50; /* Cinza Escuro */
+            --prompt-color: #16a085; /* Verde "Matrix" suave para ecrã */
+            --command-color: #2980b9; /* Azul para comandos */
+            --error-color: #c0392b;
+            --border-style: 2px solid #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+        }
+
+        body {
+            background-color: #f0f0f0; /* Fundo cinza suave fora da folha */
+            font-family: 'Fira Code', 'Roboto Mono', monospace;
+            color: var(--text-color);
+            line-height: 1.5;
+            font-size: 13px; /* Monospace tende a ser larga */
+        }
+
+        .page-container {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 15mm;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* --- TERMINAL HEADER --- */
+        .terminal-header {
+            border-bottom: var(--border-style);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .prompt-line {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .prompt-user {
+            color: var(--prompt-color);
+            font-weight: bold;
+        }
+
+        .prompt-path {
+            color: var(--command-color);
+            font-weight: bold;
+        }
+
+        .cmd-input {
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            font-size: 0.9em;
+            border-left: 3px solid #ddd;
+            padding-left: 15px;
+        }
+
+        .contact-item i {
+            width: 20px;
+            text-align: center;
+            margin-right: 5px;
+        }
+
+        a {
+            color: var(--text-color);
+            text-decoration: none;
+            border-bottom: 1px dotted #999;
+        }
+
+        /* --- SECTIONS --- */
+        .section-block {
+            margin-bottom: 25px;
+        }
+
+        .section-cmd {
+            background-color: #eee;
+            padding: 5px 10px;
+            border-left: 4px solid var(--text-color);
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1em;
+        }
+
+        .blinking-cursor::after {
+            content: "█";
+            animation: blink 1s step-end infinite;
+            margin-left: 5px;
+            font-size: 0.8em;
+            opacity: 0.5;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* --- EXPERIENCE --- */
+        .job-entry {
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 1px dashed #ccc;
+        }
+
+        .job-meta {
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+
+        .job-company {
+            font-weight: 600;
+        }
+
+        .timestamp {
+            float: right;
+            font-size: 0.85em;
+            background: #e1e1e1;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .job-desc ul {
+            list-style: none;
+            padding-left: 5px;
+        }
+
+        .job-desc li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 4px;
+        }
+
+        .job-desc li::before {
+            content: ">";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: var(--prompt-color);
+        }
+
+        /* --- SKILLS GRID --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .skill-category h4 {
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            text-transform: uppercase;
+        }
+
+        .skill-array {
+            font-size: 0.9em;
+            color: #444;
+        }
+        
+        .var-name { color: #8e44ad; font-weight: bold; }
+        .var-assign { color: #555; }
+        .string { color: #d35400; }
+
+        /* --- PRINT BUTTON --- */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #000;
+            color: #0f0; /* Matrix Green */
+            border: 2px solid #0f0;
+            padding: 10px 20px;
+            font-family: 'Fira Code', monospace;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(0,255,0,0.4);
+            z-index: 100;
+        }
+
+        .print-btn:hover {
+            background: #0f0;
+            color: #000;
+        }
+
+        /* --- PRINT MEDIA QUERIES --- */
+        @media print {
+            body { background: none; margin: 0; }
+            .page-container {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border: none;
+            }
+            .print-btn { display: none; }
+            .blinking-cursor::after { display: none; } 
+            
+            .section-cmd { background-color: #f0f0f0 !important; border-left-color: #000 !important; }
+            .timestamp { border: 1px solid #ccc; }
+            a { text-decoration: none; color: #000; }
+        }
+        
+        @media (max-width: 768px) {
+            .page-container { width: 100%; padding: 15px; }
+            .timestamp { float: none; display: block; width: fit-content; margin-top: 5px; }
+            .skills-grid, .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick="window.print()" class="print-btn">
+        <i class="fas fa-print"></i> $ sudo lp
+    </button>
+
+    <div class="page-container">
+        
+        <!-- Header -->
+        <header class="terminal-header">
+            <div class="prompt-line">
+                <span class="prompt-user">root@miguel-sys</span>:<span class="prompt-path">/home/resume</span>$ <span class="cmd-input">./whoami.sh</span>
+            </div>
+            
+            <h1>Miguel Peres</h1>
+            <div class="subtitle">&lt;IT System Administrator /&gt;</div>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i> 
+                    <a href="mailto:miguel.peres@gmail.com">miguel.peres@gmail.com</a>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i> 
+                    <span>Vila Nova de Gaia, PT</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i> 
+                    <a href="https://linkedin.com/in/miguelroqueperes">in/miguelroqueperes</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary -->
+        <section class="section-block">
+            <div class="section-cmd">
+                <span class="prompt-user">root@miguel-sys</span>:~$ cat summary.txt<span class="blinking-cursor"></span>
+            </div>
+            <p style="text-align: justify;">
+                Systems Administrator with experience in Windows Server and Active Directory. Strong background in international Level 2/3 technical support and Microsoft 365 administration. Focused on system stability, security, and automation, with strong motivation for continuous development.
+            </p>
+        </section>
+
+        <!-- Experience -->
+        <section class="section-block">
+            <div class="section-cmd">
+                <span class="prompt-user">root@miguel-sys</span>:~$ tail -n 3 /var/log/experience.log
+            </div>
+
+            <div class="job-entry">
+                <div class="job-meta">
+                    <span class="job-title">IT System Administrator</span> @ 
+                    <span class="job-company">SDV Partners</span>
+                    <span class="timestamp">[Oct 2023 - Sept 2025]</span>
+                </div>
+                <div class="job-desc">
+                    <ul>
+                        <li>AD administration (Users, GPO, DNS) in a multinational environment.</li>
+                        <li>Backup management with Veeam Backup & Replication.</li>
+                        <li>Office 365, Exchange Online, and Patch Management administration.</li>
+                        <li>Network setup and remote resolution of critical incidents.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job-entry">
+                <div class="job-meta">
+                    <span class="job-title">IT Support Specialist</span> @ 
+                    <span class="job-company">SDV / CODE</span>
+                    <span class="timestamp">[Jan 2019 - Oct 2023]</span>
+                </div>
+                <div class="job-desc">
+                    <ul>
+                        <li>HQ and Store support: Hardware setup, troubleshooting, and maintenance.</li>
+                        <li>MDM deployment and IT asset inventory management.</li>
+                        <li>Execution of Tape Rotation processes for off-site backups.</li>
+                        <li>[DEV/QA] DevOps support in developing an Android app, acting as QA Tester: test execution, bug reporting, and feature validation with the development team.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job-entry">
+                <div class="job-meta">
+                    <span class="job-title">IT Helpdesk On-Site</span> @ 
+                    <span class="job-company">Opentek (Client: Euronext)</span>
+                    <span class="timestamp">[Oct 2017 - Oct 2018]</span>
+                </div>
+                <div class="job-desc">
+                    <ul>
+                        <li>Helpdesk support in a financial environment (Stock Exchange).</li>
+                        <li>Rapid response to hardware and software failures in workstations.</li>
+                        <li>Access control for security groups.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills (Code Style) -->
+        <section class="section-block">
+            <div class="section-cmd">
+                <span class="prompt-user">root@miguel-sys</span>:~$ nano skills.json
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>// Infrastructure</h4>
+                    <div class="skill-array">
+                        <span class="var-name">os_systems</span> <span class="var-assign">=</span> 
+                        [<span class="string">"Windows Server 2016/2022/2025"</span>, <span class="string">"Linux Basics"</span>, <span class="string">"Raspberry OS"</span>, <span class="string">"HPE ILO"</span>, <span class="string">"Active Directory"</span>];
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>// Cloud & Backup</h4>
+                    <div class="skill-array">
+                        <span class="var-name">cloud_stack</span> <span class="var-assign">=</span> 
+                        [<span class="string">"Office 365 Admin"</span>, <span class="string">"Azure/Entra ID"</span>, <span class="string">"CodeTwo Backups"</span>, <span class="string">"Veeam Backup"</span>];
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>// Networking</h4>
+                    <div class="skill-array">
+                        <span class="var-name">net_protos</span> <span class="var-assign">=</span> 
+                        [<span class="string">"TCP/IP"</span>, <span class="string">"DNS/DHCP"</span>, <span class="string">"VPN"</span>, <span class="string">"Checkpoint"</span>, <span class="string">"Firewall Rules"</span>];
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>// Development</h4>
+                    <div class="skill-array">
+                        <span class="var-name">web_dev</span> <span class="var-assign">=</span> 
+                        [<span class="string">"HTML"</span>, <span class="string">"PHP"</span>, <span class="string">"SQL"</span>, <span class="string">"CSS"</span>, <span class="string">"VBA"</span>, <span class="string">"ZPL"</span>, <span class="string">"Shell Scripting"</span>];
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section-block">
+            <div class="section-cmd">
+                <span class="prompt-user">root@miguel-sys</span>:~$ ls -l /education/
+            </div>
+            <div style="font-family: monospace; font-size: 0.9em;">
+                <p>drwxr-xr-x <strong>ISLA Gaia</strong> <span style="float:right">2017</span><br>
+                &nbsp;&nbsp;↳ Multimedia Product Development (Level 5)</p>
+                <br>
+                <p>drwxr-xr-x <strong>Escola Prof. Infante</strong> <span style="float:right">2013</span><br>
+                &nbsp;&nbsp;↳ Network and Systems Management (Level 4)</p>
+            </div>
+        </section>
+        
+        <!--  Curricular Internships -->
+        <section class="section-block">
+            <div class="section-cmd">
+                <span class="prompt-user">root@miguel-sys</span>:~$ ls -l /curricular_interships/
+            </div>
+
+            <div class="job-entry">
+                <div class="job-meta">
+                    <span class="job-title">IT System Administrator</span> @ 
+                    <span class="job-company">Festival ART&TUR - International Tourism Film (Internship)</span>
+                    <span class="timestamp">[Mar 2017 - Jun 2017]</span>
+                </div>
+                <div class="job-desc">
+                    <ul>
+                         <li>Curricular internship.</li>
+                         <li>Mobile application development.</li>
+                         <li>Web development (backoffice in PHP).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job-entry">
+                <div class="job-meta">
+                    <span class="job-title">IT Technician</span> @ 
+                    <span class="job-company">HPWARE</span>
+                    <span class="timestamp">[Apr 2014 - Jun 2014]</span>
+                </div>
+                <div class="job-desc">
+                    <ul>
+                        <li>Curricular internship.</li>
+                        <li>Configuration, management, and maintenance of workstations and printers.</li>
+                        <li>Hardware and software repair.</li>
+                        <li>Inventory management.</li>
+                        <li>Client support.</li>  
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="border-top: 1px solid #333; padding-top: 10px; text-align: center; font-size: 0.8em; color: #777;">
+            <p>-- End of File -- generated by Miguel_Peres_CV_v2.0 --</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
